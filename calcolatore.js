@@ -3,10 +3,15 @@
   const $ = id => document.getElementById(id);
   const box = $('calc');
   if (!box) return;
-  const num = (n, d) => { const [i, f] = n.toFixed(d).split('.'); return i.replace(/\B(?=(\d{3})+$)/g, '.') + (f ? ',' + f : ''); };
-  console.assert(num(1234.5, 1) === '1.234,5' && num(15000, 0) === '15.000' && num(0.2, 2) === '0,20', 'formato dei numeri');
-  const eur = n => num(Math.round(n), 0) + ' €';
-  const set = (id, text) => { const el = $(id); if (el) el.textContent = text; };
+  // arrotonda sul valore scalato: toFixed sbaglia le metà (1,005 → 1,00) e le righe non tornavano con il totale
+  const rnd = (n, d) => Math.round(n * 10 ** d + 1e-7) / 10 ** d;
+  const num = (n, d) => { const [i, f] = rnd(n, d).toFixed(d).split('.'); return i.replace(/\B(?=(\d{3})+$)/g, '.') + (f ? ',' + f : ''); };
+  console.assert(num(1234.5, 1) === '1.234,5' && num(15000, 0) === '15.000' && num(0.2, 2) === '0,20' && num(1.005, 2) === '1,01', 'formato dei numeri');
+  const eur = n => num(n, 0) + ' €';
+  // scrive solo se cambia: ogni scrittura in una regione live è un annuncio
+  const set = (id, text) => { const el = $(id); if (el && el.textContent !== text) el.textContent = text; };
+  // i cursori dicono il loro valore come l'output accanto, con l'unità a parole
+  const tell = (id, text) => { const el = $(id); if (el) el.setAttribute('aria-valuetext', text); };
   const eff = $('c-eff'), price = $('c-price');
   const ev = () => box.querySelector('input[name=mode]:checked').value === 'ev';
 
@@ -17,6 +22,10 @@
     set('o-eff', num(use, 1) + (e ? ' kWh/100 km' : ' km/l'));
     set('o-price', num(p, 2) + (e ? ' €/kWh' : ' €/l'));
     set('o-fixed', num(fixed, 0) + " € l'anno");
+    tell('c-km', num(km, 0) + ' km');
+    tell('c-eff', num(use, 1) + (e ? ' kWh ogni 100 km' : ' km al litro'));
+    tell('c-price', num(p, 2) + (e ? ' euro al kWh' : ' euro al litro'));
+    tell('c-fixed', num(fixed, 0) + " euro l'anno");
     set('r-km', num(perKm, 2) + ' €');
     set('r-month', eur(year / 12));
     set('r-year', eur(year));
@@ -25,9 +34,10 @@
     set('r-cpk', num(perKm, 3));
     set('r-use', num(use, 1));
     set('u-use', e ? 'kWh/100 km' : 'km/l');
+    set('u-use-sr', e ? ' kilowattora ogni 100 km' : ' chilometri al litro');
     box.classList.toggle('ev', e);
     box.style.setProperty('--share', (fuel / year).toFixed(3));
-    box.style.setProperty('--cpk', perKm.toFixed(3));
+    box.style.setProperty('--cpk', rnd(perKm, 3));
     box.style.setProperty('--use', use);
   }
 
