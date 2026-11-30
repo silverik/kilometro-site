@@ -22,8 +22,13 @@
     set('r-year', eur(year));
     set('r-fuel', eur(fuel));
     set('r-fixed', eur(fixed));
+    set('r-cpk', num(perKm, 3));
+    set('r-use', num(use, 1));
+    set('u-use', e ? 'kWh/100 km' : 'km/l');
+    box.classList.toggle('ev', e);
     box.style.setProperty('--share', (fuel / year).toFixed(3));
     box.style.setProperty('--cpk', perKm.toFixed(3));
+    box.style.setProperty('--use', use);
   }
 
   function setMode() {
