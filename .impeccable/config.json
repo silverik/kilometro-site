@@ -27,6 +27,24 @@
         "value": "geist",
         "createdAt": "2026-11-16T23:31:13.934Z",
         "reason": "Agent: Geist è il carattere dell'app Android di Kilòmetro (KmType in kilometro-android), la proposta classica lo riprende"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "proposta-digitale.html"
+        ],
+        "createdAt": "2026-11-30T23:19:06.526Z",
+        "reason": "Agent: falso positivo, il rilevatore non risolve clamp(); .sec ha padding clamp(72px, 9vw, 128px) sopra e sotto"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "proposta-digitale.html"
+        ],
+        "createdAt": "2026-11-30T23:19:12.549Z",
+        "reason": "Agent: è la maschera a segmenti degli archi digitali del cruscotto (repeating-conic-gradient), non una texture di superficie"
       }
     ]
   }
