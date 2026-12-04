@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scarica Kilòmetro</title>
+<meta name="description" content="Scarica Kilòmetro, l'app per costi, consumi e scadenze di auto e moto. Gratis e senza pubblicità, su iPhone e Android.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scarica Kilòmetro">
+<meta property="og:description" content="Costi, consumi e scadenze di auto e moto. Gratis e senza pubblicità, su iPhone e Android.">
+<meta property="og:url" content="https://kilometroapp.com/app/">
+<meta property="og:site_name" content="Kilòmetro">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://kilometroapp.com/img/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Il cruscotto di Kilòmetro con costo al chilometro, consumo e spesa di un anno, su dati di esempio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" type="image/png">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="canonical" href="https://kilometroapp.com/app/">
+
+<script>
+// Provider token dell'App Store: il numero dopo «pt=» nel link che App Store Connect
+// genera in App > Analytics > Acquisition > Campaigns > pulsante +.
+// Finché resta vuoto, il link all'App Store parte senza dati di campagna.
+var PT_APP_STORE = '';
+
+(function () {
+  var APP_STORE = 'https://apps.apple.com/it/app/kil%C3%B2metro-spese-auto-e-moto/id6820212597';
+  var GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=it.kilometro.app';
+
+  // «da» dice da dove arriva chi apre la pagina: /app?da=bio, /app?da=storia, /app?da=reel.
+  // Passa solo se è fatto di lettere minuscole, cifre e trattini, al massimo 24 caratteri:
+  // con «ig-» davanti resta sotto i 30 caratteri che Apple ammette per il nome della campagna.
+  var trovato = /[?&]da=([^&#]*)/.exec(location.search || '');
+  var da = trovato && /^[a-z0-9-]{1,24}$/.test(trovato[1]) ? trovato[1] : '';
+
+  var linkAppStore = APP_STORE;
+  var linkGooglePlay = GOOGLE_PLAY;
+  if (da) {
+    // Google Play: un solo parametro «referrer», con le coppie utm codificate una volta.
+    // Play Console mostra soltanto utm_source e utm_campaign, per questo «da» va anche in utm_campaign.
+    linkGooglePlay += '&referrer=' + encodeURIComponent('utm_source=instagram&utm_medium=' + da + '&utm_campaign=' + da);
+    // App Store: la campagna (ct) conta solo insieme al provider token (pt).
+    var pt = String(PT_APP_STORE).replace(/\s/g, '');
+    if (/^[0-9]+$/.test(pt)) {
+      linkAppStore += '?pt=' + pt + '&ct=ig-' + da + '&mt=8';
+    }
+  }
+
+  // I due pulsanti portano gli stessi link, per chi li tocca a mano.
+  document.addEventListener('DOMContentLoaded', function () {
+    var a = document.getElementById('link-app-store');
+    var g = document.getElementById('link-google-play');
+    if (a) a.href = linkAppStore;
+    if (g) g.href = linkGooglePlay;
+  });
+
+  // iPhone e iPad vanno all'App Store, Android a Google Play, gli altri restano qui.
+  // Gli iPad recenti si presentano come Mac: si riconoscono dallo schermo tattile.
+  var ua = navigator.userAgent || '';
+  var suApple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var suAndroid = !suApple && /Android/.test(ua);
+  if (suApple) {
+    document.documentElement.className += ' telefono su-apple';
+    location.replace(linkAppStore);
+  } else if (suAndroid) {
+    document.documentElement.className += ' telefono su-android';
+    location.replace(linkGooglePlay);
+  }
+})();
+</script>
+
+<!-- Stessi colori e stessi pulsanti della home. Il font Saira qui non viene scaricato da Google,
+     così la pagina non chiama nessun altro sito: si vede solo se è già sul dispositivo. -->
+<style>
+:root {
+  --bg: #f5f5f7; --ink: #1d1d1f; --soft: #3a3a3c; --muted: #6e6e73; --line: #d2d2d7;
+  --blue: #0066cc; --go: #0071e3;
+  --font: "Saira", system-ui, sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --gut: clamp(16px, 4.5vw, 64px);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
+  background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--go); color: #fff; }
+:focus-visible { outline: 2px solid var(--go); outline-offset: 3px; border-radius: 6px; }
+h1 { margin: 0; font-weight: 640; font-stretch: 112%; text-wrap: balance; }
+p { margin: 0; }
+.icons { position: absolute; width: 0; height: 0; }
+
+main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 48px var(--gut); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 640 20px/1 var(--font); font-stretch: 112%; }
+.brand img { display: block; width: 28px; height: 28px; border-radius: 7px; }
+h1 { margin-top: 28px; font-size: clamp(34px, 4.2vw, 50px); line-height: 1.05; letter-spacing: -.02em; }
+.sub { margin-top: 14px; max-width: 44ch; color: var(--soft); text-wrap: pretty; }
+.aiuto { display: none; margin-top: 24px; font-weight: 500; color: var(--ink); text-wrap: balance; }
+.telefono .aiuto { display: block; }
+.stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+.telefono .stores { margin-top: 14px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1px solid var(--line);
+  background: #fff; color: var(--ink); font: 600 16px/1 var(--font); text-decoration: none; transition: background .2s, border-color .2s, transform .2s var(--ease); }
+.btn:hover { border-color: #a1a1a6; }
+.btn:active { transform: translateY(1px); }
+.btn--go { background: var(--go); border-color: var(--go); color: #fff; }
+.btn--go:hover { background: #005bbf; border-color: #005bbf; }
+.btn svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+
+/* Su Android il pulsante pieno, e il primo, è quello di Google Play. */
+.su-android #link-google-play { order: -1; background: var(--go); border-color: var(--go); color: #fff; }
+.su-android #link-google-play:hover { background: #005bbf; border-color: #005bbf; }
+.su-android #link-app-store { background: #fff; border-color: var(--line); color: var(--ink); }
+.su-android #link-app-store:hover { border-color: #a1a1a6; }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; padding: 24px var(--gut) 32px; border-top: 1px solid var(--line); font-size: 14px; }
+.foot a { color: var(--muted); text-underline-offset: .2em; }
+.foot a:hover { color: var(--ink); }
+
+@media (max-width: 700px) {
+  .stores { width: 100%; max-width: 420px; }
+  .stores .btn { flex: 1 1 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<svg class="icons" aria-hidden="true">
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M3.6 1.8 13.8 12 3.6 22.2a2 2 0 0 1-.5-1.3V3.1c0-.5.2-1 .5-1.3ZM17.3 8.5 13.8 12l3.5 3.5 3.9-2.2c.8-.5.8-1.6 0-2ZM13.8 12 3.6 22.2c.4.5 1.2.6 1.8.3l11.9-7ZM17.3 8.5 5.4 1.6C4.8 1.2 4 1.3 3.6 1.8L13.8 12Z"/></symbol>
+</svg>
+
+<main>
+  <a class="brand" href="/"><img src="/img/icona.webp" alt="" width="28" height="28">Kilòmetro</a>
+  <h1>Scarica Kilòmetro</h1>
+  <p class="sub">Kilòmetro registra rifornimenti, ricariche, manutenzioni e scadenze di auto, moto e scooter, e calcola quanto costa ogni chilometro. Gratis e senza pubblicità, su iPhone e Android.</p>
+  <p class="aiuto">Se lo store non si apre da solo, tocca il pulsante.</p>
+  <div class="stores">
+    <a class="btn btn--go" id="link-app-store" href="https://apps.apple.com/it/app/kil%C3%B2metro-spese-auto-e-moto/id6820212597"><svg aria-hidden="true"><use href="#i-apple"/></svg>Scarica per iPhone</a>
+    <a class="btn" id="link-google-play" href="https://play.google.com/store/apps/details?id=it.kilometro.app"><svg aria-hidden="true"><use href="#i-play"/></svg>Scarica per Android</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <a href="/">Vai al sito</a>
+  <a href="/privacy.html">Privacy</a>
+  <a href="/termini.html">Condizioni d'uso</a>
+</footer>
+
+</body>
+</html>
