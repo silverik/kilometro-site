@@ -37,6 +37,15 @@ var PT_APP_STORE = '';
   var trovato = /[?&]da=([^&#]*)/.exec(location.search || '');
   var da = trovato && /^[a-z0-9-]{1,24}$/.test(trovato[1]) ? trovato[1] : '';
 
+  // Senza «da», chi apre la pagina da dentro Instagram conta come «bio»:
+  // così nella bio basta scrivere kilometroapp.com/app, senza parametri in vista.
+  var ua = navigator.userAgent || '';
+  if (!da) {
+    var arrivo = '';
+    try { arrivo = document.referrer || ''; } catch (e) {}
+    if (/Instagram/.test(ua) || /^https?:\/\/([a-z0-9-]+\.)*instagram\.com(\/|$)/.test(arrivo)) da = 'bio';
+  }
+
   var linkAppStore = APP_STORE;
   var linkGooglePlay = GOOGLE_PLAY;
   if (da) {
@@ -60,7 +69,6 @@ var PT_APP_STORE = '';
 
   // iPhone e iPad vanno all'App Store, Android a Google Play, gli altri restano qui.
   // Gli iPad recenti si presentano come Mac: si riconoscono dallo schermo tattile.
-  var ua = navigator.userAgent || '';
   var suApple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var suAndroid = !suApple && /Android/.test(ua);
   if (suApple) {
