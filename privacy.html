@@ -19,7 +19,7 @@
 <body>
 <main>
 <h1>Kilòmetro · Norme sulla privacy</h1>
-<div class="meta">Ultimo aggiornamento · 16 ottobre 2026</div>
+<div class="meta">Ultimo aggiornamento: 13 dicembre 2026</div>
 <p class="meta" style="margin-top:-24px">Lingue · <a href="privacy-en.html">English</a> · <a href="privacy-fr.html">Français</a> · <a href="privacy-es.html">Español</a></p>
 
 <p>Kilòmetro è un'app per Android e iPhone per registrare le spese della propria auto, moto o scooter. È sviluppata da Daniele Crucitti (di seguito "lo Sviluppatore").
@@ -37,7 +37,7 @@ ricorrendone i presupposti di legge (art. 37 del Regolamento (UE) 2016/679).</p>
   <li><strong>Dati delle auto e delle spese</strong> inseriti dall'Utente: nome e targa dell'auto, chilometri, date, importi, litri, fornitori, note e promemoria.</li>
   <li><strong>Account Google</strong> (indirizzo e-mail e nome), solo se l'Utente sceglie "Accedi con Google": serve a salvare il registro nel Drive dell'Utente e a ritrovarlo sugli altri telefoni dell'Utente.
       Su iPhone l'Utente può usare invece l'iCloud del proprio Apple ID: l'app non vede chi è, usa solo lo spazio dell'app nel suo iCloud.</li>
-  <li><strong>Foto dello scontrino</strong>, solo se l'Utente usa "Leggi lo scontrino": con Premium Cloud (lettura in cloud) la foto viene inviata al servizio dello Sviluppatore per essere letta e trasformata nei campi della spesa; con Basic (lettura sul telefono) non lascia il dispositivo. In entrambi i casi, finita la lettura, viene scartata: non resta sul telefono, non va nel cloud dell'Utente e lo Sviluppatore non la conserva (dettagli nella sezione dedicata).</li>
+  <li><strong>Foto dello scontrino</strong>, solo se l'Utente usa "Leggi lo scontrino": con Premium Cloud (lettura in cloud) la foto viene inviata al servizio dello Sviluppatore per essere letta e trasformata nei campi della spesa; con Basic (lettura sul telefono) non lascia il dispositivo. In entrambi i casi, finita la lettura, viene scartata: non resta sul telefono, non va nel cloud dell'Utente e lo Sviluppatore non la conserva. Solo se l'Utente attiva "Foto degli scontrini" l'app ne tiene una copia a risoluzione ridotta sul telefono e nel cloud dell'Utente, insieme alla spesa (dettagli nella sezione dedicata).</li>
   <li><strong>Posizione</strong>, solo se l'Utente la concede, in due momenti: mentre guarda la mappa dei prezzi, per centrarla dove si trova, e quando
   registra un rifornimento, per proporgli il distributore più vicino tra quelli della mappa. In entrambi i casi la posizione è usata sul momento e poi scartata.
   Per cercare i distributori l'app invia al servizio dei prezzi del Paese (MIMIT per l'Italia, data.economie.gouv.fr per la Francia, E-Control per
@@ -51,10 +51,10 @@ ricorrendone i presupposti di legge (art. 37 del Regolamento (UE) 2016/679).</p>
 <h2>Dove vanno i dati</h2>
 <ul>
   <li><strong>Sul telefono</strong>, in un database privato dell'app. Funziona anche senza rete.</li>
-  <li><strong>Nel Google Drive dell'Utente</strong>, se l'Utente accede con Google: l'app crea la cartella <code>Kilòmetro</code> e vi salva il registro, le copie di backup e i fogli esportati.
+  <li><strong>Nel Google Drive dell'Utente</strong>, se l'Utente accede con Google: l'app crea la cartella <code>Kilòmetro</code> e vi salva il registro, le copie di backup, i fogli esportati e, se l'Utente lo sceglie, le foto degli scontrini a risoluzione ridotta.
       Usa il permesso <code>drive.file</code>: vede e modifica solo i file che ha creato lei, non il resto del Drive dell'Utente.
       Il trasferimento avviene su connessione cifrata (HTTPS) direttamente fra il telefono dell'Utente e Google.</li>
-  <li><strong>Nell'iCloud dell'Utente</strong> (iPhone), se l'Utente sceglie iCloud nella tab Altro: il registro sta nello spazio dell'app nell'iCloud Drive, cifrato da Apple, e non passa dallo Sviluppatore.</li>
+  <li><strong>Nell'iCloud dell'Utente</strong> (iPhone), se l'Utente sceglie iCloud nella tab Altro: il registro e, se l'Utente lo sceglie, le foto degli scontrini a risoluzione ridotta stanno nello spazio dell'app nell'iCloud Drive, cifrato da Apple, e non passano dallo Sviluppatore.</li>
   <li><strong>Da nessun'altra parte</strong>, con una sola eccezione: la foto dello scontrino, se l'Utente usa Premium Cloud (sotto). Lo Sviluppatore non usa servizi di analisi, di pubblicità né di crash reporting.</li>
 </ul>
 
@@ -70,13 +70,19 @@ propri termini: può conservarla fino a 30 giorni per ragioni di sicurezza (più
 solo fornitori che garantiscono queste condizioni. Il trasferimento negli Stati Uniti avviene sulla base delle clausole contrattuali tipo approvate
 dalla Commissione europea (Decisione di esecuzione (UE) 2021/914), incluse nell'accordo sul trattamento dei dati con il fornitore; l'Utente può chiederne
 copia, e conoscere il nome del fornitore in uso, scrivendo all'indirizzo in fondo a questa pagina. Lo scontrino o la fattura possono contenere dati personali dell'Utente o di terzi (per esempio nome, codice fiscale, targa, indirizzo): vengono letti
-solo per compilare la spesa e non vengono conservati; per i dati di terzi la base giuridica è il legittimo interesse dello Sviluppatore e dell'Utente a
+solo per compilare la spesa e lo Sviluppatore non li conserva; per i dati di terzi la base giuridica è il legittimo interesse dello Sviluppatore e dell'Utente a
 registrare la spesa (art. 6, par. 1, lett. f) e questa pagina vale come informativa ai sensi dell'art. 14, par. 5, lett. b). Insieme alla foto il servizio riceve la ricevuta dell'abbonamento di Apple o di Google, che serve solo a verificare che
 l'abbonamento sia attivo e a contare le letture (al massimo 5 durante la prova, poi 15 al giorno). Nessun altro dato del registro esce dal telefono.
 Se l'Utente non attiva la funzione, niente di tutto questo accade. Per questo motivo l'Utente deve fotografare solo scontrini: non documenti
 d'identità, carte di pagamento, persone o altri dati personali.</p>
 <p>Se l'Utente sceglie un documento (per esempio una ricevuta in PDF) invece di una foto, l'App ricava sul dispositivo l'immagine della prima
 pagina e la tratta come la foto descritta sopra: il documento non lascia il dispositivo e l'App non ne tiene una copia.</p>
+<p><strong>Foto degli scontrini nel cloud dell'Utente.</strong> Dopo il salvataggio di una spesa letta da una foto, l'app chiede all'Utente se da quel momento
+vuole conservare le foto. Se l'Utente accetta, l'app salva una copia a risoluzione ridotta della foto appena letta e di ogni foto letta in seguito, sul telefono
+e nel Google Drive o nell'iCloud dell'Utente, collegata alla sua spesa; per un documento salva l'immagine ricavata dalla prima pagina. La copia passa dal telefono
+al cloud dell'Utente e lo Sviluppatore non la riceve. Le foto lette prima della scelta non vengono salvate. L'Utente può cambiare la scelta in ogni momento dalla
+tab Altro, alla voce "Foto degli scontrini": le foto già salvate restano finché l'Utente non elimina la spesa o le cancella dal proprio cloud. Chi condivide la
+cartella del registro su Google Drive rende visibili anche le foto alle persone con cui la condivide.</p>
 
 <h2>Destinatari e autorità</h2>
 <p>Oltre ai fornitori indicati in questa pagina, i registri tecnici possono essere comunicati all'autorità giudiziaria o di polizia solo su richiesta
@@ -96,7 +102,7 @@ compresi i requisiti di uso limitato. I dati ottenuti tramite le API di Google s
 <p>Istruzioni passo per passo nella pagina <a href="cancellazione.html">Eliminare i dati</a>. Tempi di conservazione:</p>
 <ul>
   <li>Dati del registro sul dispositivo e nel cloud dell'Utente: finché l'Utente non li elimina; lo Sviluppatore non ne ha copia.</li>
-  <li>Fotografia dello scontrino: il tempo della lettura (secondi); non viene conservata dallo Sviluppatore.</li>
+  <li>Fotografia dello scontrino: il tempo della lettura (secondi); non viene conservata dallo Sviluppatore. La copia a risoluzione ridotta che l'Utente sceglie di salvare resta sul telefono e nel suo cloud finché l'Utente non la elimina.</li>
   <li>Contatori delle letture del servizio: per la durata dell'abbonamento e fino a 90 giorni dopo la sua scadenza.</li>
   <li>Registri tecnici di accesso del servizio: 30 giorni.</li>
   <li>Registro diagnostico ed e-mail di assistenza inviati dall'Utente: per il tempo necessario a risolvere il problema, al massimo 12 mesi.</li>
@@ -111,7 +117,7 @@ compresi i requisiti di uso limitato. I dati ottenuti tramite le API di Google s
 <ul>
   <li><strong>Funzionamento dell'app e del registro</strong> (dati dei veicoli e delle spese, promemoria): esecuzione del contratto con l'Utente
   (art. 6, par. 1, lett. b). I dati restano sul dispositivo e nello spazio cloud dell'Utente.</li>
-  <li><strong>Sincronizzazione su Google Drive o iCloud</strong> (account e-mail e nome per Google Drive): esecuzione del contratto, su scelta dell'Utente.</li>
+  <li><strong>Sincronizzazione su Google Drive o iCloud</strong> (account e-mail e nome per Google Drive; foto degli scontrini, se l'Utente sceglie di salvarle): esecuzione del contratto, su scelta dell'Utente.</li>
   <li><strong>Lettura dello scontrino</strong> (fotografia, ricevuta dell'abbonamento): esecuzione del contratto di abbonamento (lett. b).</li>
   <li><strong>Mappa dei prezzi e distributore proposto nel rifornimento</strong> (posizione): consenso dell'Utente tramite il permesso del sistema (lett. a), revocabile dalle impostazioni del telefono.</li>
   <li><strong>Assistenza tecnica</strong> (registro diagnostico inviato dall'Utente, e-mail): esecuzione del contratto e legittimo interesse dello
@@ -142,7 +148,7 @@ soltanto i seguenti registri tecnici.</p>
 <ul>
   <li><strong>Internet</strong>: per parlare con Google Drive o iCloud, per scaricare i prezzi dei carburanti dai servizi pubblici e, se l'Utente usa Premium Cloud, per inviare la foto al servizio dello Sviluppatore.</li>
   <li><strong>Notifiche</strong>: per i promemoria di bollo, revisione, assicurazione e tagliando. Facoltative.</li>
-  <li><strong>Fotocamera e galleria</strong>: solo per la lettura dello scontrino, quando la avvia l'Utente; la foto serve il tempo della lettura e poi viene scartata.</li>
+  <li><strong>Fotocamera e galleria</strong>: solo per la lettura dello scontrino, quando la avvia l'Utente; la foto serve il tempo della lettura e poi viene scartata, salvo la copia a risoluzione ridotta che l'Utente sceglie di salvare nel proprio cloud.</li>
 </ul>
 
 <h2>Sicurezza</h2>
